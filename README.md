@@ -2,7 +2,7 @@
 
 ### Hey, I'm Daniel 👋
 
-I'm an AI engineer and Cognitive Science master's student from Germany 🇩🇪. Most days I quantize and benchmark open models, build agentic systems, and check how reliable AI really is in places where it matters, like therapy.
+I'm an AI engineer and Cognitive Science master's student from Germany. Most days I quantize and benchmark open models, build agentic systems, and check how reliable AI really is in places where it matters, like therapy.
 
 I also co-founded [**reDreamAI**](https://redreamai.com) with Dr. Katharina Lüth: a free, science-based self-help app against nightmares, funded through EXIST. I design and build the app, including the experiments on how to bring therapeutic concepts into an LLM safely.
 
