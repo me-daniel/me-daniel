@@ -20,7 +20,7 @@ Off the thread: [**Red Orca**](https://github.com/me-daniel/red-orca), a Python 
 
 ### Ask me about
 
-llama.cpp and GGUF quants on Apple Silicon · benchmark design and LLM evals · AI in mental health · dreams and nightmares
+llama.cpp and GGUF quants on Apple Silicon · benchmark design and LLM evals · AI in mental health · sleep and dreams
 
 ### Say hi
 
