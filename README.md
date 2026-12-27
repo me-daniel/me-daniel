@@ -34,4 +34,4 @@ Small experiments on how models break.
 
 ---
 
-[me-daniel.com](https://me-daniel.com) · [Hugging Face](https://huggingface.co/Me-Daniel) · [LinkedIn](https://www.linkedin.com/in/daniel-menzel-139220359/) · [mail@me-daniel.com](mailto:mail@me-daniel.com)
+[me-daniel.com](https://me-daniel.com) · [Hugging Face](https://huggingface.co/Me-Daniel) · [LinkedIn](https://www.linkedin.com/in/me-daniel-menzel/) · [mail@me-daniel.com](mailto:mail@me-daniel.com)
