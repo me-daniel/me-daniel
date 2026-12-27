@@ -11,7 +11,7 @@ Away from the keyboard you'll find me playing volleyball, dancing or doing calis
 
 ### [Open models](https://me-daniel.com/projects/)
 
-I compress open-weight models to make them accessible on personal hardware, and I measure and minimize the loss in quality.<br>So far that makes 20+ models on [Hugging Face](https://huggingface.co/Me-Daniel), with 300,000+ downloads.
+I compress open-weight models to make them accessible on personal hardware, and I measure and minimize the loss in quality.<br>So far that makes 20+ models on [Hugging Face](https://huggingface.co/Me-Daniel), with 350,000+ downloads.
 
 - [**Mistral 5 Nano**](https://huggingface.co/Me-Daniel/NemoChonk-Nano-95B-A7B-Preview-GGUF): a 95B model in a 26.8 GB file
 - [**Muse Glimmer**](https://huggingface.co/Me-Daniel/Muse-Glimmer-1.5-30B-GGUF): for coding and agent work, 12.4 GB
