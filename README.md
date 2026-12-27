@@ -1,29 +1,37 @@
-<a href="https://me-daniel.com"><img src="assets/banner.svg" alt="Daniel Menzel: open models, tuned to run and put to the test" width="100%"></a>
+<a href="https://me-daniel.com">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+    <img src="assets/banner-light.svg" alt="Daniel Menzel. Open models, compressed and then put to the test" width="100%">
+  </picture>
+</a>
 
-### Hey, I'm Daniel 👋
+I'm an AI engineer and Cognitive Science master's student from Germany. I quantize and benchmark open models, build agentic systems, and measure the reliability of AI in critical, human-centered settings like therapy.
 
-I'm an AI engineer and Cognitive Science master's student from Germany. Mostly I quantize and benchmark open models, build agentic systems, and check how reliable AI really is in places where it matters, like therapy.
+Away from the keyboard you'll find me playing volleyball, dancing or doing calisthenics.
 
-I also co-founded [**reDreamAI**](https://redreamai.com) with Dr. Katharina Lüth: a free, science-based self-help app against nightmares, funded through EXIST. I design and build the app, including the experiments on how to bring therapeutic concepts into an LLM safely.
+### [Open models](https://me-daniel.com/projects/)
 
-Away from the keyboard you'll find me playing volleyball or doing calisthenics.
+I compress open-weight models to make them accessible on personal hardware, and I measure and minimize the loss in quality. So far that makes 20+ models on [Hugging Face](https://huggingface.co/Me-Daniel), with 300,000+ downloads.
 
-### Recently finished
+- [**Mistral 5 Nano**](https://huggingface.co/Me-Daniel/NemoChonk-Nano-95B-A7B-Preview-GGUF): a 95B model in a 26.8 GB file
+- [**Muse Glimmer**](https://huggingface.co/Me-Daniel/Muse-Glimmer-1.5-30B-GGUF): for coding and agent work, 12.4 GB
+- [**Inkling 2 Mini**](https://huggingface.co/Me-Daniel/Inkling-2-Mini-Metal-GGUF): a model that runs in a loop, 11.6 GB
+- [**Bienenelfe Mini**](https://huggingface.co/Me-Daniel/Bienenelfe-Mini-GGUF): for German and English, 5.4 GB
+- [**AccessLens**](https://me-daniel.com/projects/#accesslens): a search through Germany's official drug assessments
 
-| | Project | In one line |
-|:-:|---|---|
-| `01` | [**Silent Zero**](https://github.com/me-daniel/silent-zero) | A 3-bit quant drops one token before the closing tool-call tag, and BFCL scores it as no call. Tolerate the missing tag and IQ3_XXS goes from 65.75 to 91.00 (Q8_0: 95.50). |
-| `02` | [**Counting Passes**](https://github.com/me-daniel/inkling-2-mini-quant) | Quantizing Inkling 2 Mini, where layers 6 to 17 run the same expert weights three times. The result is an 11.5 GB model for Macs, [on Hugging Face](https://huggingface.co/Me-Daniel/Inkling-2-Mini-Metal-GGUF). |
-| `03` | [**CRT Traps**](https://github.com/me-daniel/crt-traps) | Cognitive Reflection Test puzzles with one phrase changed so the textbook method fails, each paired with a control. 96 items, 8,512 model calls. |
-| `04` | [**Drift in Therapeutic AI**](https://github.com/me-daniel/measure-ai-drift) | My bachelor thesis, grown into a paper: 12 models × 5 temperatures × 6 patients × 20 trials. Mistral Medium 3.5 stayed the most stable. |
-| `05` | [**reDreamAI**](https://github.com/reDreamApp/reDreamAI) | Where it all started. Flutter, FastAPI, Mistral, Scaleway, Supabase, Langfuse. |
+### [Testing models](https://me-daniel.com/projects/testing/)
 
-Off the thread: [**Red Orca**](https://github.com/me-daniel/red-orca), a Python workbench for authorized red teaming (work in progress).
+Small experiments on how models break.
 
-### Ask me about
+- [**Silent Zero**](https://github.com/me-daniel/silent-zero): a benchmark that scored broken tool calls as silence
+- [**Counting Passes**](https://github.com/me-daniel/inkling-2-mini-quant): does a rounding error count once, or once per pass?
+- [**CRT Traps**](https://github.com/me-daniel/crt-traps): do models reason more when the familiar shortcut is wrong?
 
-llama.cpp and GGUF quants on Apple Silicon · benchmark design and LLM evals · AI in mental health · sleep and dreams
+### [Where it started](https://me-daniel.com/projects/start/)
 
-### Say hi
+- [**Measuring Drift in Therapeutic AI**](https://github.com/me-daniel/measure-ai-drift): my bachelor thesis, extended, and turned into a paper
+- [**reDreamAI**](https://github.com/reDreamApp/reDreamAI): a companion app against nightmares
 
-[me-daniel.com](https://me-daniel.com) · [LinkedIn](https://www.linkedin.com/in/daniel-menzel-139220359/) · [Hugging Face](https://huggingface.co/Me-Daniel) · [mail@me-daniel.com](mailto:mail@me-daniel.com)
+---
+
+[me-daniel.com](https://me-daniel.com) · [Hugging Face](https://huggingface.co/Me-Daniel) · [LinkedIn](https://www.linkedin.com/in/daniel-menzel-139220359/) · [mail@me-daniel.com](mailto:mail@me-daniel.com)
