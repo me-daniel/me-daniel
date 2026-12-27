@@ -25,6 +25,7 @@ CX, R, WIDE = 790, 97, 25  # the ring: centre, radius, softness
 ABOVE, BELOW = 5.8, 7.2  # distance between dots, finer above the line
 WAVE = .75  # how far the lower half turns into water, 0 to 1
 FRAMES, LOOP = 5, 14  # the water is drawn this many times and fades from one to the next, seconds for one round
+FADE, END = 850, 936  # the line starts to fade inside the ring and ends just after it
 
 TONES = """() => {
   const e = document.querySelector('canvas[data-names]'), tone = n => { e.style.color = `var(--${n})`; return getComputedStyle(e).color; };
@@ -130,12 +131,13 @@ def svg(c, font):
     @keyframes in {{ from {{ opacity: 0 }} }}
     @keyframes draw {{ from {{ transform: translateX(15px) scaleX(0) }} to {{ transform: translateX(0) scaleX(1) }} }}
   </style>
+  <linearGradient id="f" gradientUnits="userSpaceOnUse" x1="{FADE}" x2="{END}" y1="0" y2="0"><stop stop-color="{line}"/><stop offset="1" stop-color="{line}" stop-opacity="0"/></linearGradient>
   <g class="r" stroke-linecap="round">
     {paths(above())}
     {water}
   </g>
   <circle fill="none" stroke="{line}" stroke-width="2" cx="8" cy="{HY}" r="7"/>
-  <path class="l" fill="{line}" d="M15 {HY - 1}H{W}v2H15z"/>
+  <path class="l" fill="url(#f)" d="M15 {HY - 1}H{END}v2H15z"/>
   <path fill="{hexa(c['ink'])}" d="{outline(font, NAME, 27, HY - 24, 76)}"/>
   <path fill="{hexa(c['soft'])}" d="{outline(font, LEAD[0], 30, HY + 48, 32)}{outline(font, LEAD[1], 30, HY + 87, 32)}"/>
 </svg>
