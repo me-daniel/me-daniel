@@ -19,13 +19,13 @@ from playwright.sync_api import sync_playwright
 
 SITE = (sys.argv[1] if len(sys.argv) > 1 else "https://me-daniel.com").rstrip("/")
 OUT = Path(__file__).resolve().parent.parent / "assets"
-NAME, LEAD = "Daniel Menzel", ("Open models, compressed", "and then put to the test")
+NAME, LEAD = "Daniel Menzel", ("Open models, compressed", "and put to the test")
 W, H, HY = 960, 300, 146  # size, height of the line
 CX, R, WIDE = 790, 97, 25  # the ring: centre, radius, softness
 ABOVE, BELOW = 5.8, 7.2  # distance between dots, finer above the line
 WAVE = .75  # how far the lower half turns into water, 0 to 1
 FRAMES, LOOP = 5, 14  # the water is drawn this many times and fades from one to the next, seconds for one round
-FADE, END = 850, 936  # the line starts to fade inside the ring and ends just after it
+FADE, END = 872, 946  # the line starts to fade inside the ring and ends just after it
 TICK, FIRST, LAST = .06, 9, 27  # slogan: seconds per change, and the change at which the first and the last letter settle
 SIGNS = "0123456789abcdefghijklmnopqrstuvwxyzABEFHKLNPRSTXYZ"
 

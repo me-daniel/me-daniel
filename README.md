@@ -1,7 +1,7 @@
 <a href="https://me-daniel.com">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-    <img src="assets/banner-light.svg" alt="Daniel Menzel. Open models, compressed and then put to the test" width="100%">
+    <img src="assets/banner-light.svg" alt="Daniel Menzel. Open models, compressed and put to the test" width="100%">
   </picture>
 </a>
 
