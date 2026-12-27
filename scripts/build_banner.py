@@ -26,6 +26,8 @@ ABOVE, BELOW = 5.8, 7.2  # distance between dots, finer above the line
 WAVE = .75  # how far the lower half turns into water, 0 to 1
 FRAMES, LOOP = 5, 14  # the water is drawn this many times and fades from one to the next, seconds for one round
 FADE, END = 850, 936  # the line starts to fade inside the ring and ends just after it
+TICK, FIRST, LAST = .06, 9, 27  # slogan: seconds per change, and the change at which the first and the last letter settle
+SIGNS = "0123456789abcdefghijklmnopqrstuvwxyzABEFHKLNPRSTXYZ"
 
 TONES = """() => {
   const e = document.querySelector('canvas[data-names]'), tone = n => { e.style.color = `var(--${n})`; return getComputedStyle(e).color; };
@@ -99,6 +101,31 @@ def outline(font, text, x, y, size):
     return pen.getCommands()
 
 
+def slogan(font, x, y, size, gap, ink, blue):
+    """Every letter runs through random signs before it settles, from left to right. Without motion only the slogan is there."""
+    glyphs, cmap, k = font.getGlyphSet(), font.getBestCmap(), size / font["head"].unitsPerEm
+    wide = lambda ch: glyphs[cmap[ord(ch)]].width * k
+    longest, used, runs, letters = max(map(len, LEAD)), set(), [], []
+    for row, text in enumerate(LEAD):
+        at = x
+        for i, ch in enumerate(text):
+            if ch != " ":
+                end = round(FIRST + (LAST - FIRST) * i / (longest - 1)) + int(noise(i, row + 7) * 3)
+                tick, last = int(noise(i + 50, row) * 4), ""
+                near = sorted(SIGNS, key=lambda g: abs(wide(g) - wide(ch)))[:12]  # only signs that fit the place
+                while tick < end:
+                    hold = min(end - tick, 1 + int(noise(i * 31 + tick, row + 90) * 2))
+                    fits = [g for g in near if g not in (last, ch)]
+                    sign = fits[int(noise(i * 17 + tick, row * 5 + 3) * len(fits))]
+                    used.add(sign)
+                    runs.append(f'<use href="#{sign}" x="{at + (wide(ch) - wide(sign)) / 2:.1f}" y="{y + row * gap}" class="s h{hold} t{tick}"/>')
+                    tick, last = tick + hold, sign
+                letters.append(f'<path class="e t{end}" d="{outline(font, ch, at, y + row * gap, size)}"/>')
+            at += wide(ch)
+    signs = "".join(f'<path id="{g}" d="{outline(font, g, 0, 0, size)}"/>' for g in sorted(used))
+    return f'<defs>{signs}</defs>\n  <g fill="{blue}">{"".join(runs)}</g>\n  <g fill="{ink}">{"".join(letters)}</g>'
+
+
 def svg(c, font):
     ramp = [c[f"n{k}"] for k in range(5)]
 
@@ -118,28 +145,33 @@ def svg(c, font):
     water = "\n    ".join(f'<g class="w" style="animation-delay:{(k - 1) * step - (LOOP if k > 1 else 0):.2f}s">{paths(below(k / FRAMES))}</g>' for k in range(FRAMES))
     up, full, down = 80 / FRAMES, 120 / FRAMES, 200 / FRAMES
     line = hexa(c["ng"])
+    ticks = " ".join(f".t{k} {{ animation-delay: {.1 + k * TICK:.2f}s }}" for k in range(LAST + 3))
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="{NAME}. {' '.join(LEAD)}">
   <title>{NAME}</title>
   <style>
-    .w + .w {{ opacity: 0 }}
+    .w + .w, .s {{ opacity: 0 }}
     @media (prefers-reduced-motion: no-preference) {{
       .w {{ animation: w {LOOP}s linear infinite }}
       .r {{ animation: in 1.6s .5s ease-out backwards }}
+      .s {{ animation: s {TICK}s step-end }} .h2 {{ animation-duration: {2 * TICK:g}s }}
+      .e {{ animation: in 1ms step-end backwards }}
+      {ticks}
       .l {{ animation: draw 1.3s ease-in-out backwards }}
     }}
     @keyframes w {{ 0%, {down:g}%, 100% {{ opacity: 0 }} {up:g}%, {full:g}% {{ opacity: 1 }} }}
+    @keyframes s {{ from, to {{ opacity: 1 }} }}
     @keyframes in {{ from {{ opacity: 0 }} }}
     @keyframes draw {{ from {{ transform: translateX(15px) scaleX(0) }} to {{ transform: translateX(0) scaleX(1) }} }}
   </style>
-  <linearGradient id="f" gradientUnits="userSpaceOnUse" x1="{FADE}" x2="{END}" y1="0" y2="0"><stop stop-color="{line}"/><stop offset="1" stop-color="{line}" stop-opacity="0"/></linearGradient>
+  <linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="{FADE}" x2="{END}" y1="0" y2="0"><stop stop-color="{line}"/><stop offset="1" stop-color="{line}" stop-opacity="0"/></linearGradient>
   <g class="r" stroke-linecap="round">
     {paths(above())}
     {water}
   </g>
   <circle fill="none" stroke="{line}" stroke-width="2" cx="8" cy="{HY}" r="7"/>
-  <path class="l" fill="url(#f)" d="M15 {HY - 1}H{END}v2H15z"/>
+  <path class="l" fill="url(#fade)" d="M15 {HY - 1}H{END}v2H15z"/>
   <path fill="{hexa(c['ink'])}" d="{outline(font, NAME, 27, HY - 24, 76)}"/>
-  <path fill="{hexa(c['soft'])}" d="{outline(font, LEAD[0], 30, HY + 48, 32)}{outline(font, LEAD[1], 30, HY + 87, 32)}"/>
+  {slogan(font, 30, HY + 48, 32, 39, hexa(c['soft']), line)}
 </svg>
 """
 
